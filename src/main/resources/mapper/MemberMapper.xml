@@ -21,15 +21,17 @@
         ON CONFLICT DO NOTHING
     </insert>
 
-    <!-- 로그인 아이디로 회원 번호, 비밀번호 해시, 권한을 찾는다. -->
-    <select id="findByLoginId"
-            resultType="com.example.shop.member.domain.Member">
+    <!-- Member 생성자의 매개변수 이름에 맞춰 컬럼 별칭을 지정한다. -->
+    <select id="findByLoginId" resultType="com.example.shop.member.domain.Member">
         SELECT
             member_id AS "memberId",
             login_id AS "loginId",
             password AS "passwordHash",
+            name,
+            email,
             role
         FROM members
         WHERE login_id = #{loginId}
     </select>
+
 </mapper>

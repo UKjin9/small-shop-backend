@@ -1,7 +1,9 @@
 package com.example.shop.common.auth;
 
+import com.example.shop.member.dto.res.LoginResult;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -13,22 +15,26 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class LoginSession {
-    public static final String MEMBER_ID = "memberId";
+    public static final String LOGIN_USER = "loginUser";
 
     private final SecurityContextRepository repository;
 
-    public void login(HttpServletRequest request, HttpServletResponse response,
-                      long memberId, String loginId, String role) {
+    public void login(HttpServletRequest request, HttpServletResponse response, LoginResult user) {
         var previous = request.getSession(false);
         if (previous != null) previous.invalidate();
-        request.getSession(true).setAttribute(MEMBER_ID, memberId);
+        request.getSession(true).setAttribute(LOGIN_USER, user);
 
-        // 세션에는 인증된 아이디와 권한만 포함하고 비밀번호 해시는 보관하지 않는다.
-        var authority = new SimpleGrantedAuthority(role);
-        var authentication = UsernamePasswordAuthenticationToken.authenticated(loginId, null, List.of(authority));
+        var authority = new SimpleGrantedAuthority(user.getRole().name());
+        var authentication = UsernamePasswordAuthenticationToken.authenticated(
+                user.getLoginId(), null, List.of(authority));
         var context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authentication);
         SecurityContextHolder.setContext(context);
         repository.saveContext(context, request, response);
+    }
+
+    public void logout(HttpSession session) {
+        SecurityContextHolder.clearContext();
+        session.invalidate();
     }
 }
