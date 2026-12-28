@@ -1,0 +1,9 @@
+CREATE TABLE members (
+    member_id BIGSERIAL PRIMARY KEY,
+    login_id VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    role VARCHAR(10) NOT NULL CHECK (role IN ('BUYER', 'SELLER')),
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
