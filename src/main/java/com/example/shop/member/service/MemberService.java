@@ -58,7 +58,7 @@ public class MemberService {
                 .loginId(signupReqDto.getLoginId().strip())
                 .passwordHash(encoder.encode(password))
                 .name(signupReqDto.getName().strip())
-                .email(signupReqDto.getEmail().toLowerCase(java.util.Locale.ROOT))
+                .email(signupReqDto.getEmail())
                 .role(signupReqDto.getRole())
                 .build();
 
