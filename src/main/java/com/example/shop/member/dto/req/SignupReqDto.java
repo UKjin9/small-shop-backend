@@ -1,18 +1,14 @@
 package com.example.shop.member.dto.req;
 
+import com.example.shop.member.domain.MemberRole;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 
 @Getter
-@NoArgsConstructor
-@AllArgsConstructor
 public class SignupReqDto {
     @Size(max = 50, message = "아이디를 50자 이내로 입력해 주세요.")
     @NotBlank(message = "아이디를 입력해 주세요.")
@@ -32,6 +28,5 @@ public class SignupReqDto {
     private String email;
 
     @NotNull(message = "구매자 또는 판매자를 선택해 주세요.")
-    @Pattern(regexp = "BUYER|SELLER", message = "구매자 또는 판매자를 선택해 주세요.")
-    private String role;
+    private MemberRole role;
 }
